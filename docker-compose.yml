@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:13.22-alpine
+    tty: true
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: "admin"
+      POSTGRES_PASSWORD: "admin"
+      POSTGRES_DB: "db_lab"
+    volumes:
+      - local_pgdata:/var/lib/postgresql/data
+    networks:
+      - db_lab
+
+  adminer:
+    image: adminer:latest
+    restart: always
+    ports:
+      - 8080:8080
+    networks:
+      - db_lab
+
+networks:
+  db_lab:
+
+volumes:
+  local_pgdata:
